@@ -1,0 +1,6 @@
+{
+  "name": "PHYTORA – Smart Plant Care Assistant",
+  "description": "PHYTORA helps you manage indoor and outdoor plant watering schedules, care tasks, growth timelines, and dynamic botanical care guides.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

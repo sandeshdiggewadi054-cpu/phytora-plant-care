@@ -1,0 +1,262 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+
+  /* Variation 5: Obsidian Botanical Glassmorphism */
+  --bg: #0d120f;
+  --ink: #e0e7e1;
+  --ink-dim: rgba(224, 231, 225, 0.58);
+  --accent: #52b788;
+  --accent-hover: #67c99b;
+  --glass: rgba(255, 255, 255, 0.03);
+  --glass-hover: rgba(255, 255, 255, 0.055);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-border-strong: rgba(255, 255, 255, 0.16);
+
+  /* Mapped Design Tokens */
+  --fg-bg: #0d120f;
+  --fg-card: rgba(255, 255, 255, 0.03);
+  --fg-card-hover: rgba(255, 255, 255, 0.055);
+  --fg-modal: rgba(15, 22, 18, 0.94);
+  --fg-sidebar: rgba(255, 255, 255, 0.03);
+  --fg-topbar: rgba(255, 255, 255, 0.03);
+
+  /* Typography & Borders */
+  --fg-heading: #e0e7e1;
+  --fg-body: #e0e7e1;
+  --fg-secondary: rgba(224, 231, 225, 0.62);
+  --fg-border: rgba(255, 255, 255, 0.08);
+  --fg-border-strong: rgba(255, 255, 255, 0.16);
+
+  /* Interactive Actions */
+  --fg-primary: #52b788;
+  --fg-primary-hover: #67c99b;
+
+  /* Charts */
+  --fg-chart: #52b788;
+  --fg-chart-highlight: #74e0ab;
+
+  /* Geometry & Elevation */
+  --fg-radius: 24px;
+  --fg-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --fg-shadow: 0 8px 32px -12px rgba(0, 0, 0, 0.45);
+  --fg-shadow-hover: 0 14px 40px -12px rgba(0, 0, 0, 0.65);
+  --fg-shadow-md: 0 24px 60px -14px rgba(0, 0, 0, 0.78);
+}
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(circle at 10% 20%, rgba(82, 183, 136, 0.10) 0%, transparent 40%),
+      radial-gradient(circle at 90% 80%, rgba(45, 106, 79, 0.15) 0%, transparent 50%);
+    background-attachment: fixed;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.55;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    color: var(--ink);
+    letter-spacing: -0.025em;
+  }
+
+  select option {
+    background-color: #121a15;
+    color: #e0e7e1;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .fg-card {
+    background-color: var(--glass);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--fg-radius);
+    box-shadow: var(--fg-shadow);
+    transition:
+      transform 200ms var(--fg-ease),
+      box-shadow 200ms var(--fg-ease),
+      border-color 200ms var(--fg-ease),
+      background-color 200ms var(--fg-ease);
+  }
+
+  .fg-glass-sidebar {
+    background-color: var(--glass);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+  }
+
+  .fg-glass-topbar {
+    background-color: var(--glass);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+  }
+
+  .fg-glass-modal {
+    background-color: var(--fg-modal);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid var(--glass-border-strong);
+    border-radius: 24px;
+    box-shadow: var(--fg-shadow-md);
+  }
+
+  .fg-banner {
+    background: linear-gradient(135deg, #1b4332 0%, #081c15 100%);
+    border: 1px solid var(--glass-border);
+    color: #e0e7e1;
+    border-radius: 32px;
+    box-shadow: 0 20px 50px -16px rgba(0, 0, 0, 0.55);
+  }
+
+  .fg-btn-primary {
+    background-color: var(--accent);
+    color: var(--bg);
+    border: 1px solid transparent;
+    border-radius: 12px;
+    font-weight: 700;
+    transition:
+      background-color 180ms var(--fg-ease),
+      transform 180ms var(--fg-ease),
+      box-shadow 180ms var(--fg-ease);
+  }
+
+  .fg-btn-primary:hover:not(:disabled) {
+    background-color: var(--accent-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px -6px rgba(82, 183, 136, 0.4);
+  }
+
+  .fg-btn-primary:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  .fg-btn-secondary {
+    background-color: rgba(255, 255, 255, 0.03);
+    color: var(--ink);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    font-weight: 600;
+    transition:
+      background-color 180ms var(--fg-ease),
+      color 180ms var(--fg-ease),
+      border-color 180ms var(--fg-ease),
+      transform 180ms var(--fg-ease);
+  }
+
+  .fg-btn-secondary:hover:not(:disabled) {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: rgba(82, 183, 136, 0.45);
+    color: #ffffff;
+    transform: translateY(-1px);
+  }
+
+  .fg-btn-secondary:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  .fg-input {
+    background-color: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--glass-border-strong);
+    border-radius: 12px;
+    color: var(--ink);
+    transition:
+      border-color 160ms var(--fg-ease),
+      box-shadow 160ms var(--fg-ease),
+      background-color 160ms var(--fg-ease);
+  }
+
+  .fg-input::placeholder {
+    color: rgba(224, 231, 225, 0.42);
+  }
+
+  .fg-input:focus {
+    outline: none;
+    background-color: rgba(255, 255, 255, 0.06);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(82, 183, 136, 0.18);
+  }
+}
+
+@keyframes fgFadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fg-panel-enter {
+  animation: fgFadeSlide 220ms var(--fg-ease) both;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(82, 183, 136, 0.45);
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
