@@ -40,7 +40,7 @@ export default defineConfig(() => {
 
     // Prevent Vite from copying public into itself.
     // Existing favicon.ico is preserved.
-    publicDir: false,
+    publicDir: false as const,
 
     build: {
       outDir: 'public',
