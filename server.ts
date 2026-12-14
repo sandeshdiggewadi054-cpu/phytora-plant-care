@@ -154,8 +154,9 @@ function isRelevantTaxonMatch(queryText: string, taxon: INatTaxon): boolean {
   return tokens.some((tok) => hay.includes(tok));
 }
 
+const app = express();
+
 async function startServer() {
-  const app = express();
   app.use(express.json({ limit: '15mb' }));
 
   app.get('/api/health', (_req, res) => {
@@ -678,10 +679,10 @@ Remind the user gently when appropriate that watering recommendations vary with 
     });
     app.use(vite.middlewares);
   } else {
-    const distPath = path.join(__dirname, 'dist');
-    app.use(express.static(distPath));
+    const publicPath = path.join(__dirname, 'public');
+    app.use(express.static(publicPath));
     app.get('*', (_req, res) => {
-      res.sendFile(path.join(distPath, 'index.html'));
+    res.sendFile(path.join(publicPath, 'index.html'));
     });
   }
 
